@@ -1,0 +1,90 @@
+Program 1: Folder Management Using Binary Tree
+Name: ALIASGAR  Roll No: 12
+Division: 4 Batch: 1
+Problem Statement
+A computer system needs to organize folders in a hierarchical structure. Develop a C++ program using a Binary
+Tree to create a main folder and its subfolders. Display the folder structure using Preorder Traversal and search
+for a particular folder.
+We use a simple tree with a fixed maximum of two subfolders per folder (left and right). This avoids using vector
+and makes the structure easier to understand.
+Source Code
+program1.cpp
+1 #include <iostream>
+2 using namespace std;
+3
+4 struct Folder
+5 {
+6 string name; //folder name
+7 Folder *left,
+8 };
+9
+10 11 {
+12 13 14 15 16 17 }
+18
+19 20 {
+21 22 23
+24 25 26 27 }
+28
+29 30 {
+31 32 33
+34 35 36 37 {
+38 39 40 }
+41 }
+42
+43 44 {
+*right; // Stores the address of the left and right subfolder.
+Folder* createFolder(string name) // creates a function that receives a folder name.
+Folder* newFolder = new Folder; // creates a new folder node in memory.
+newFolder->name = name; // stores the folder name.
+newFolder->left = NULL; // means there is no left subfolder initially.
+newFolder->right = NULL; // means there is no right subfolder initially.
+return newFolder;
+void preorder(Folder* root)
+if (root == NULL)
+return;
+cout << root->name << " ";
+preorder(root->left);
+preorder(root->right);
+void searchFolder(Folder* root, string key)
+if (root == NULL)
+return;
+if (root->name == key)
+cout << "Folder found!";
+else
+searchFolder(root->left, key);
+searchFolder(root->right, key);
+int main()
+45 46
+47 48 49
+50 51 52
+53 54 55
+56 57 58
+59 60 }
+Folder* root = createFolder("Main");
+root->left = createFolder("Documents");
+root->right = createFolder("Pictures");
+root->left->left = createFolder("Assignments");
+root->left->right = createFolder("Notes");
+cout << "Folder Structure: ";
+preorder(root);
+cout << "\n\nSearching for Notes: ";
+searchFolder(root,
+"Notes");
+return 0;
+Output
+TERMINAL
+PS C:\> g++ program1.cpp -o program1
+PS C:\> .\program1.exe
+Folder Structure: Main Documents Assignments Notes Pictures
+Searching for Notes: Folder found!
+Folder Tree
+Main
+/ \
+Documents Pictures
+/ \
+Assignments Notes
+Explanation
+Preorder traversal visits Root, then Left, then Right. So the order is Main, Documents, Assignments, Notes,
+Pictures.
+Search compares each folder name with the key. If it matches, "Folder found!" is printed; otherwise the function
+searches the left and right subfolders recursively.
